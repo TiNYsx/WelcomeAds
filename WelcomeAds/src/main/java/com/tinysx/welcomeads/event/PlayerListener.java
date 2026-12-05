@@ -14,6 +14,7 @@ import com.tinysx.welcomeads.PlayerDataManager;
 import com.tinysx.welcomeads.SafeInventoryManager;
 import com.tinysx.welcomeads.Screen;
 import com.tinysx.welcomeads.WelcomeAds;
+import com.tinysx.welcomeads.WelcomeInventoryHolder;
 
 public class PlayerListener implements Listener {
 
@@ -60,6 +61,7 @@ public class PlayerListener implements Listener {
                 public void run() {
                     if (player.isOnline()) {
                         new Screen(page, 0, player).openTo(player);
+                        session.setJoinProtected(player.getOpenInventory().getTopInventory().getHolder() instanceof WelcomeInventoryHolder);
                     }
                 }
             }.runTaskLater(welcomeads, 5L);
@@ -85,6 +87,7 @@ public class PlayerListener implements Listener {
                     public void run() {
                         if (player.isOnline()) {
                             new Screen(page, 0, player).openTo(player);
+                            session.setJoinProtected(player.getOpenInventory().getTopInventory().getHolder() instanceof WelcomeInventoryHolder);
                         }
                     }
                 }.runTaskLater(welcomeads, 5L);

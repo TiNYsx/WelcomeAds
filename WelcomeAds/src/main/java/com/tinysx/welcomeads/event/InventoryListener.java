@@ -2,10 +2,14 @@ package com.tinysx.welcomeads.event;
 
 import java.util.List;
 
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
@@ -78,6 +82,30 @@ public class InventoryListener implements Listener {
         if (SafeInventoryManager.hasHiddenInventory(event.getPlayer())) {
             event.setCancelled(true);
         }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onDamage(EntityDamageEvent event) {
+        if (event.getEntity() instanceof Player player && isJoinProtected(player)) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onAttack(EntityDamageByEntityEvent event) {
+        Entity damager = event.getDamager();
+        if (damager instanceof Projectile projectile && projectile.getShooter() instanceof Entity shooter) {
+            damager = shooter;
+        }
+        if (damager instanceof Player player && isJoinProtected(player)) {
+            event.setCancelled(true);
+        }
+    }
+
+    private boolean isJoinProtected(Player player) {
+        PlayerDataManager.PlayerSessionData session = PlayerDataManager.get(player);
+        return session != null && session.isJoinProtected()
+                && player.getOpenInventory().getTopInventory().getHolder() instanceof WelcomeInventoryHolder;
     }
 
     @EventHandler(priority = EventPriority.LOWEST)
@@ -166,6 +194,9 @@ public class InventoryListener implements Listener {
                     if (config.loadInventory().getBoolean("inventory." + screen.getIndex() + ".force", false)) {
                         new Screen(screen.getContainer(), screen.getContainerIndex(), player).openTo(player);
                     } else {
+                        if (session != null) {
+                            session.setJoinProtected(false);
+                        }
                         List<String> closeCmds = config.loadInventory()
                                 .getStringList("inventory." + screen.getIndex() + ".events.onInventoryClose.commands");
                         if (!closeCmds.isEmpty()) {

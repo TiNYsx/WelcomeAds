@@ -17,6 +17,7 @@ public final class PlayerDataManager {
     public static class PlayerSessionData {
         private boolean seenStatus = false;
         private boolean joinStatus = false;
+        private boolean joinProtected = false;
         private BukkitTask activeTransitionTask = null;
 
         public boolean isSeen() {
@@ -33,6 +34,14 @@ public final class PlayerDataManager {
 
         public void setJoined(boolean joined) {
             this.joinStatus = joined;
+        }
+
+        public boolean isJoinProtected() {
+            return joinProtected;
+        }
+
+        public void setJoinProtected(boolean joinProtected) {
+            this.joinProtected = joinProtected;
         }
 
         public void setTransitionTask(BukkitTask task) {
@@ -71,6 +80,7 @@ public final class PlayerDataManager {
         if (data != null) {
             data.cancelTransitionTask();
             data.setJoined(false);
+            data.setJoinProtected(false);
         }
     }
 
