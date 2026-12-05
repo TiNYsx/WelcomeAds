@@ -21,7 +21,7 @@ import com.tinysx.welcomeads.utils.ColorUtil;
  * WelcomeAds - A premium welcome screen and announcement plugin for Minecraft.
  *
  * @author TiNYsx
- * @version 2.1
+ * @version 2.2
  */
 public class WelcomeAds extends JavaPlugin implements Listener {
 

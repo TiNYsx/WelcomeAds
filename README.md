@@ -1,7 +1,7 @@
 # 🌟 WelcomeAds
 
-[![Release](https://img.shields.io/badge/Release-v2.1-brightgreen.svg)](https://github.com/TiNYsx/WelcomeAds)
-[![Minecraft](https://img.shields.io/badge/Minecraft-1.20+-orange.svg)](https://papermc.io/)
+[![Release](https://img.shields.io/badge/Release-v2.2-brightgreen.svg)](https://github.com/TiNYsx/WelcomeAds)
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.20--26.3-orange.svg)](https://papermc.io/)
 [![Author](https://img.shields.io/badge/Author-TiNYsx-blue.svg)](https://www.spigotmc.org/members/jirwat.457182/)
 [![License](https://img.shields.io/badge/License-Custom%20License-lightgrey.svg)](LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-Support%20Server-5865F2.svg?logo=discord&logoColor=white)](https://discord.gg/JMdjgnzG8W)
